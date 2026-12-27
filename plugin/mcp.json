@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "hitechcloud": {
+      "type": "streamable-http",
+      "url": "https://mcp.hitechcloud.vn/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.hitechcloud.vn/oauth/authorize",
+            "tokenUrl": "https://mcp.hitechcloud.vn/oauth/token",
+            "client": {
+              "mode": "cimd"
+            },
+            "resource": "https://mcp.hitechcloud.vn/mcp"
+          }
+        }
+      }
+    }
+  }
+}
