@@ -1,22 +1,26 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud for ChatGPT: Ask ChatGPT about your own HiTechCloud services, domains, invoices and tickets"></p>
 
 # HiTechCloud for ChatGPT
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-chatgpt/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-chatgpt/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-Connect [ChatGPT](https://chatgpt.com) to **your own** [HiTechCloud](https://hitechcloud.vn) account:
-services and VPS, domains, DNS, invoices and support tickets, through the HiTechCloud customer MCP server
-`https://mcp.hitechcloud.vn/mcp` (Streamable HTTP, OAuth 2.1 + PKCE, Client ID Metadata Documents and
-Dynamic Client Registration).
+Connect [ChatGPT](https://chatgpt.com) to **your own** [HiTechCloud](https://hitechcloud.vn) account through the customer MCP server `https://mcp.hitechcloud.vn/mcp` (Streamable HTTP, OAuth 2.1 with PKCE). You can add it by hand today by following the steps below. The repository also builds the package meant for OpenAI's plugin directory. For Codex CLI and IDE use [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex).
 
-This repository has two parts:
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-chatgpt-en.pptx), [PDF](docs/presentation/hitechcloud-chatgpt-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What you get: Connection guide; Scopes you choose; Directory package; Package checks"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Add the server → Sign in → Choose scopes → Ask"></p>
+
+## Two parts
 
 1. **Connect it yourself today** (any ChatGPT plan and workspace that allows custom MCP servers):
    step-by-step below.
 2. **The plugin package** in [`plugin/`](plugin) for the OpenAI plugin directory, which is shared by
    ChatGPT and Codex: `plugin.json` with the listing, review test cases and release notes, `mcp.json`
-   with the OAuth settings the submission requires, the nine HiTechCloud Agent Skills and the icons.
+   with the OAuth settings the submission requires, the 52 HiTechCloud Agent Skills and the icons.
    CI checks it against the submission rules and builds the upload ZIP; each GitHub Release carries it.
 
 For Codex CLI / IDE (marketplace install, `config.toml`, `AGENTS.md`) use
@@ -61,7 +65,7 @@ To disconnect, remove the connection in ChatGPT and revoke it at my.hitechcloud.
 |---|---|
 | [`plugin/plugin.json`](plugin/plugin.json) | Agent Plugins manifest; `extensions["com.openai"]` holds the listing (`interface`), onboarding skill, review test cases (5 positive, 3 negative), commerce declaration, release notes and a Vietnamese translation |
 | [`plugin/mcp.json`](plugin/mcp.json) | One remote server, `auth.type: oauth`, `authorizationUrl`, `tokenUrl`, `client.mode: cimd`, `resource` |
-| [`plugin/skills/`](plugin/skills) | Nine skills copied unchanged from hitechcloud-skills (pinned in [`skills.lock`](skills.lock)) |
+| [`plugin/skills/`](plugin/skills) | 52 skills copied unchanged from hitechcloud-skills (pinned in [`skills.lock`](skills.lock)) |
 | [`plugin/assets/`](plugin/assets) | 512×512 PNG logo and composer icon |
 | [`scripts/check_package.py`](scripts/check_package.py) | Official Agent Plugins schemas + listing limits + submission auth and review rules |
 | [`scripts/build_zip.py`](scripts/build_zip.py) | Reproducible upload ZIP (`plugin.json` at the archive root) |
@@ -77,6 +81,9 @@ Submitting to the directory is a manual step for the HiTechCloud publisher accou
 verification on `mcp.hitechcloud.vn`, a dedicated reviewer account without MFA, demo video).
 
 ## Development
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-chatgpt/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-chatgpt/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 1. Do not edit the copied skills here; change them in hitechcloud-skills, then
    `python -I scripts/sync_skills.py --tag vX.Y.Z`.
@@ -94,3 +101,7 @@ verification on `mcp.hitechcloud.vn`, a dedicated reviewer account without MFA, 
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
