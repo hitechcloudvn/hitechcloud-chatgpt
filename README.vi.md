@@ -1,21 +1,25 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud cho ChatGPT: Hỏi ChatGPT về dịch vụ, tên miền, hoá đơn và ticket HiTechCloud của chính bạn"></p>
 
 # HiTechCloud cho ChatGPT
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-chatgpt/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-chatgpt/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-Kết nối [ChatGPT](https://chatgpt.com) với **chính tài khoản** [HiTechCloud](https://hitechcloud.vn) của
-bạn: dịch vụ và VPS, tên miền, DNS, hoá đơn, ticket hỗ trợ, qua MCP khách hàng
-`https://mcp.hitechcloud.vn/mcp` (Streamable HTTP, OAuth 2.1 + PKCE, Client ID Metadata Document và đăng ký
-client động).
+Kết nối [ChatGPT](https://chatgpt.com) với **chính tài khoản** [HiTechCloud](https://hitechcloud.vn) của bạn qua MCP khách hàng `https://mcp.hitechcloud.vn/mcp` (Streamable HTTP, OAuth 2.1 kèm PKCE). Bạn có thể tự thêm ngay hôm nay theo các bước bên dưới. Repo còn tạo gói để nộp vào thư mục plugin của OpenAI. Với Codex CLI và IDE, dùng [hitechcloud-codex](https://github.com/hitechcloudvn/hitechcloud-codex).
 
-Repo gồm hai phần:
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-chatgpt-vi.pptx), [PDF](docs/presentation/hitechcloud-chatgpt-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Bạn có được gì: Hướng dẫn kết nối; Quyền do bạn chọn; Gói cho thư mục plugin; Kiểm tra gói"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Thêm máy chủ → Đăng nhập → Chọn quyền → Đặt câu hỏi"></p>
+
+## Hai phần của repo
 
 1. **Tự kết nối ngay** (gói ChatGPT và workspace cho phép thêm MCP tuỳ chỉnh): hướng dẫn bên dưới.
 2. **Gói plugin** trong [`plugin/`](plugin) để nộp vào thư mục plugin của OpenAI (dùng chung cho ChatGPT và
    Codex): `plugin.json` có thông tin niêm yết, kịch bản kiểm thử cho người duyệt và ghi chú phát hành,
-   `mcp.json` khai báo OAuth theo yêu cầu nộp, 9 Agent Skills HiTechCloud và biểu tượng. CI kiểm theo quy
+   `mcp.json` khai báo OAuth theo yêu cầu nộp, 52 Agent Skills HiTechCloud và biểu tượng. CI kiểm theo quy
    tắc nộp và đóng ZIP; mỗi GitHub Release đính kèm ZIP này.
 
 Với Codex CLI / IDE (cài qua marketplace, `config.toml`, `AGENTS.md`) dùng
@@ -60,7 +64,7 @@ Muốn ngắt: xoá kết nối trong ChatGPT và thu hồi ở my.hitechcloud.v
 |---|---|
 | [`plugin/plugin.json`](plugin/plugin.json) | Manifest Agent Plugins; `extensions["com.openai"]` chứa niêm yết (`interface`), skill khởi động, kịch bản duyệt (5 đúng, 3 từ chối), khai báo thương mại, ghi chú phát hành, bản dịch tiếng Việt |
 | [`plugin/mcp.json`](plugin/mcp.json) | Một máy chủ từ xa, `auth.type: oauth`, `authorizationUrl`, `tokenUrl`, `client.mode: cimd`, `resource` |
-| [`plugin/skills/`](plugin/skills) | 9 skill chép nguyên từ hitechcloud-skills (ghim trong [`skills.lock`](skills.lock)) |
+| [`plugin/skills/`](plugin/skills) | 52 skill chép nguyên từ hitechcloud-skills (ghim trong [`skills.lock`](skills.lock)) |
 | [`plugin/assets/`](plugin/assets) | Logo và biểu tượng PNG 512×512 |
 | [`scripts/check_package.py`](scripts/check_package.py) | Schema Agent Plugins chính thức + giới hạn niêm yết + quy tắc xác thực và duyệt khi nộp |
 | [`scripts/build_zip.py`](scripts/build_zip.py) | ZIP nộp tái lập được (`plugin.json` ở gốc) |
@@ -77,6 +81,9 @@ Nộp vào thư mục là bước thủ công của tài khoản nhà phát hàn
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-chatgpt/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-chatgpt/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 1. Không sửa skill ở đây; sửa ở hitechcloud-skills rồi chạy `python -I scripts/sync_skills.py --tag vX.Y.Z`.
 2. Tăng `VERSION` và `version` trong `plugin/plugin.json` cùng lúc, thêm mục CHANGELOG, gắn tag `vX.Y.Z`.
 3. CI kiểm gói, đóng ZIP, so endpoint OAuth với metadata thật của máy chủ, kiểm skill lệch bản, quét host
@@ -92,3 +99,7 @@ Nộp vào thư mục là bước thủ công của tài khoản nhà phát hàn
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
